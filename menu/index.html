@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu · Uma Kentra</title>
+<meta name="description" content="Uma Kentra — Morning Breezy Sunset. Digital menu. Jl. Pantai Nyanyi, Beraban, Tanah Lot, Bali.">
+<meta name="theme-color" content="#1f3324">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board:#1f3324; --board-2:#26402c; --line:rgba(243,238,227,.14);
+    --cream:#F3EEE3; --cream-dim:rgba(243,238,227,.62); --gold:#B8935A; --gold-soft:#d4b483;
+    --charcoal:#2B2A28;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',system-ui,sans-serif;color:var(--cream);
+    background:var(--board);
+    background-image:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.05),transparent 60%),
+                     radial-gradient(ellipse at 90% 100%,rgba(0,0,0,.25),transparent 60%);
+    min-height:100vh;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px 40px}
+
+  header{text-align:center;padding:34px 0 18px}
+  .badge{
+    width:92px;height:118px;margin:0 auto 14px;border:1.5px solid var(--gold);
+    border-radius:46px 46px 10px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:var(--gold);font-family:'Lora',serif;
+  }
+  .badge small{font-size:11px;letter-spacing:2px;line-height:1.3}
+  .badge b{font-weight:500;font-size:12px;letter-spacing:2.5px;margin-top:8px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:3px 4px}
+  h1{font-family:'Lora',serif;font-weight:500;letter-spacing:6px;font-size:26px}
+  .tagline{font-family:'Lora',serif;font-style:italic;color:var(--gold-soft);font-size:14px;margin-top:4px}
+  .info{font-size:12px;color:var(--cream-dim);margin-top:10px;line-height:1.6}
+
+  .tabs{position:sticky;top:0;z-index:20;background:var(--board);padding:10px 0 0;border-bottom:1px solid var(--line)}
+  .main-tabs{display:flex;gap:6px}
+  .main-tabs button{
+    flex:1;font:500 13px 'Poppins';letter-spacing:1px;text-transform:uppercase;
+    background:transparent;color:var(--cream-dim);border:1px solid var(--line);border-radius:999px;padding:9px 0;cursor:pointer;
+  }
+  .main-tabs button.on{background:var(--gold);color:var(--charcoal);border-color:var(--gold)}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a{
+    flex:none;font-size:12px;color:var(--cream);text-decoration:none;white-space:nowrap;
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+  }
+  .chips a.on{border-color:var(--gold);color:var(--gold-soft)}
+
+  .search{width:100%;margin:14px 0 4px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(0,0,0,.18);color:var(--cream);font:400 14px 'Poppins'}
+  .search::placeholder{color:var(--cream-dim)}
+
+  section{padding-top:22px;scroll-margin-top:112px}
+  h2{font-family:'Lora',serif;font-weight:500;font-size:20px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-soft);
+    display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .note{font-size:12px;color:var(--cream-dim);margin-bottom:6px}
+  .colhead{display:flex;justify-content:flex-end;gap:0;font-size:11px;color:var(--gold-soft);letter-spacing:1px;text-transform:uppercase;padding:4px 0}
+  .colhead span{width:52px;text-align:right}
+
+  .item{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .item:last-child{border-bottom:none}
+  .item .txt{flex:1;min-width:0}
+  .item .name{font-family:'Lora',serif;font-size:16px;font-weight:500}
+  .item .desc{font-size:12.5px;color:var(--cream-dim);line-height:1.5;margin-top:3px;font-weight:300}
+  .price{font-family:'Lora',serif;color:var(--gold-soft);font-size:16px;white-space:nowrap;text-align:right}
+  .prices{display:flex}
+  .prices span{width:52px;text-align:right;font-family:'Lora',serif;color:var(--gold-soft);font-size:16px}
+  .prices span.na{color:var(--cream-dim);opacity:.5}
+
+  .addon{margin-top:10px;border:1px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--cream-dim)}
+  .addon b{color:var(--gold-soft);font-weight:500}
+  .empty{display:none;text-align:center;color:var(--cream-dim);padding:40px 0;font-size:14px}
+
+  footer{margin-top:34px;text-align:center;font-size:12px;color:var(--cream-dim);line-height:1.8;border-top:1px solid var(--line);padding-top:18px}
+  footer a{color:var(--gold-soft);text-decoration:none}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge"><small>20</small><small>25</small><b>UMA KENTRA</b></div>
+    <h1>UMA KENTRA</h1>
+    <div class="tagline">Morning · Breezy · Sunset</div>
+    <div class="info">Open daily 7am – 9pm<br>Jl. Pantai Nyanyi, Beraban, Tanah Lot</div>
+  </header>
+
+  <div class="tabs">
+    <div class="main-tabs" id="mainTabs"></div>
+    <nav class="chips" id="chips"></nav>
+  </div>
+
+  <input class="search" id="search" type="search" placeholder="Search menu… (e.g. latte, chicken)">
+  <main id="menu"></main>
+  <div class="empty" id="empty">No items found.</div>
+
+  <footer>
+    All prices in thousand Rupiah (IDR K).<br>
+    Prices exclude 10% tax and 5% service charge.<br>
+    <a href="https://instagram.com/umakentra" target="_blank" rel="noopener">@umakentra</a> ·
+    <a href="https://wa.me/6282113135231" target="_blank" rel="noopener">082 1313 5231</a>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   DATA MENU — edit di sini kalau harga / menu berubah.
+   price: angka (dalam ribuan).  hot/cold: null = tidak tersedia.
+   ============================================================ */
+const MENU = {
+  "Food": [
+    { cat:"Breakfast", items:[
+      {n:"Breakfast Plate", d:"Sourdough slice, sautéed mushroom, sautéed kale, bacon, scrambled egg, grilled tomato", p:80},
+      {n:"Avocado Toast", d:"Sourdough slice, smashed avocado, confit cherry tomato, scrambled / poached egg", p:80},
+      {n:"Hummus Bruschetta", d:"Poached egg, avocado, cherry tomato, arugula, sesame, homemade hummus, toasted sourdough", p:80},
+      {n:"Club Sandwich", d:"Iceberg, tomato, avocado, bacon, grilled chicken, secret sauce, toasted brioche", p:85},
+      {n:"Grilled Cheese", d:"Cheddar & mozzarella, grilled tomato, secret sauce, sourdough", p:66},
+      {n:"Hummus Breakfast", d:"Homemade hummus, virgin olive oil, crispy chickpeas, poached egg, brioche", p:87},
+    ]},
+    { cat:"Brunch / Lunch", items:[
+      {n:"Terrace Breeze Tacos", d:"Warm tortilla, crispy fried barramundi, coleslaw, fresh salsa, avocado, pickled onion, smoky chipotle mayo", p:95},
+      {n:"Paddy Field Quesadilla", d:"Grilled tortilla, melted mozzarella & chicken, creamy guacamole, fresh salsa", p:80},
+      {n:"Chicken Wrap", d:"Avocado, tomato, iceberg, cucumber, grilled chicken, scrambled egg, peri-peri, garlic aioli", p:65},
+      {n:"Chicken Schnitzel", d:"Tartar sauce, iceberg salad, pickles, lemon, parmesan", p:65},
+      {n:"Beef Burger", d:"Beef patty, onion, Dijon ketchup aioli, pickles, red cheddar, iceberg", p:88},
+      {n:"Chicken Hot Honey Burger", d:"Crispy chicken, hot honey sauce, brioche bun, pickles, pickled chilli, iceberg, garlic aioli", p:65},
+    ]},
+    { cat:"Dinner", items:[
+      {n:"Sunset Rib Eye", d:"Premium rib eye, thyme-rosemary butter, potato fries, broccoli, baby carrots, demi-glace", p:150},
+      {n:"Mushroom Thyme Chicken Steak", d:"Grilled chicken breast, potato fries, broccoli, baby carrots, creamy mushroom sauce", p:85},
+      {n:"Fried Rice with Shrimp & Chicken", d:"Shrimp, chicken, egg, carrot, leek, oyster & fish sauce, sesame oil, melinjo crackers", p:69},
+      {n:"Shrimp Chicken Pad Thai", d:"Rice noodles, shrimp, chicken, egg, bean sprouts, peanut, coriander leaf", p:80},
+      {n:"Pasta Carbonara", d:"Pasta, bacon, egg yolk, cooking cream", p:75},
+      {n:"Mushroom Cream Pasta", d:"Mushroom duxelle, kale, cream, parmesan", p:80},
+      {n:"Barramundi Tomato Salsa", d:"Barramundi, tomato vierge, zucchini", p:85},
+    ]},
+    { cat:"Salad", items:[
+      {n:"Caesar Salad", d:"Iceberg, grilled chicken, garlic Dijon aioli, bacon, boiled egg, croutons", p:53},
+      {n:"Super Salad", d:"Iceberg, kale, cherry tomato, cucumber, onion, avocado, feta, poached egg, coriander dressing", p:60},
+      {n:"Avo Chicken Bowl Salad", d:"Arugula, broccoli, avocado, cherry tomato, grilled chicken, sesame, coriander dressing", p:63},
+    ]},
+    { cat:"Light & Bites", items:[
+      {n:"Onion Rings", d:"Crispy flour batter, ketchup", p:30},
+      {n:"French Fries", d:"Served with ketchup", p:25},
+      {n:"Spring Roll", d:"Chicken, vegetable, rice noodle, hot honey", p:40},
+      {n:"Fish Fingers", d:"Barramundi, chips, tomato ketchup", p:65},
+      {n:"Crispy Potatoes", d:"Fried fresh potatoes with ketchup", p:30},
+      {n:"Chicken Strips", d:"Buttermilk-marinated, hand-breaded, golden and crispy, served with chilli honey sauce", p:60},
+    ]},
+    { cat:"Sweet", items:[
+      {n:"Brioche French Toast", d:"Torched banana, strawberry, a scoop of ice cream, mint, choco soil, honey", p:65},
+      {n:"Banana Pancake", d:"Pancake, strawberry, banana, a scoop of ice cream, granola, honey", p:75},
+      {n:"Banana Fritter", d:"Fried banana with brown sugar / ice cream", p:35},
+      {n:"Single Scoop Ice Cream", d:"Vanilla | Strawberry | Chocolate", p:15},
+      {n:"Triple Scoop Ice Cream", d:"Three flavours of ice cream", p:40},
+    ]},
+    { cat:"Smoothie Bowl", note:"All variants 58", items:[
+      {n:"PBB Bowl", d:"Banana, peanut butter, soy milk, granola", p:58},
+      {n:"Sunrise Bowl", d:"Mango, pineapple, banana, milk, granola", p:58},
+      {n:"Kentra Bowl", d:"Banana, dragon fruit, strawberry, milk, honey, granola", p:58},
+      {n:"Fruit Salad Bowl", d:"Seasonal fruits, honey, yoghurt", p:58},
+    ]},
+  ],
+  "Drinks": [
+    { cat:"Coffee", hc:true, addon:"<b>Add-on:</b> Double Shot 15 · Oat Milk 10 · Almond Milk 15", items:[
+      {n:"Espresso", hot:23, cold:null},
+      {n:"Americano", hot:28, cold:32},
+      {n:"Long Black", hot:28, cold:32},
+      {n:"Flat White", hot:32, cold:null},
+      {n:"Latte", hot:32, cold:38},
+      {n:"Cappuccino", hot:32, cold:38},
+      {n:"Mocha", hot:33, cold:38},
+      {n:"Piccolo", hot:32, cold:null},
+    ]},
+    { cat:"Kentra Signature", note:"Iced only", items:[
+      {n:"Mont Blanc", d:"Iced americano with signature cream", p:35},
+      {n:"Kentra Espresso", d:"Espresso with orange juice", p:39},
+      {n:"Espresso Tonic", p:40},
+      {n:"Es Kopi Gula Aren", p:40},
+      {n:"Pandan Latte", p:40},
+      {n:"Strawberry Latte", p:45},
+      {n:"Caramel Latte", p:43},
+      {n:"Vanilla Latte", p:40},
+      {n:"Hazelnut Latte", p:41},
+      {n:"Butterscotch", p:40},
+      {n:"Ube Latte", p:40},
+    ]},
+    { cat:"Non Coffee & Tea", hc:true, items:[
+      {n:"Matcha Latte", hot:30, cold:35},
+      {n:"Chocolate", hot:30, cold:35},
+      {n:"Strawberry Matcha Latte", hot:null, cold:40},
+      {n:"Mango Matcha Latte", hot:null, cold:40},
+      {n:"Ube Matcha Latte", hot:null, cold:40},
+      {n:"English Breakfast", hot:30, cold:35},
+      {n:"Chamomile", hot:30, cold:35},
+      {n:"Lemon Tea", hot:30, cold:35},
+      {n:"Lychee Tea", hot:null, cold:45},
+    ]},
+    { cat:"Juices", items:[
+      {n:"Green Detox", d:"Kale, spinach, cucumber, apple, lime", p:40},
+      {n:"Immunity", d:"Orange, turmeric, ginger, carrot", p:45},
+      {n:"Kentra Juice", d:"Apple, beetroot, carrot", p:35},
+      {n:"Cucumber Mint", p:35},
+      {n:"Single Juice", d:"Watermelon | pineapple | dragon fruit | orange | banana", p:35},
+      {n:"Mix Juice", d:"Three kinds of fruits", p:40},
+    ]},
+    { cat:"Milkshake & Smoothies", items:[
+      {n:"PBB Smoothie", p:38},
+      {n:"Vanilla Milkshake", p:35},
+      {n:"Strawberry Milkshake", p:35},
+      {n:"Chocolate Milkshake", p:35},
+      {n:"Banana Milkshake", p:38},
+    ]},
+    { cat:"Mocktail", items:[
+      {n:"Virgin Mojito", p:55},
+      {n:"Mango Passion Mojito", p:65},
+    ]},
+    { cat:"Soft Drink", items:[
+      {n:"Coke", p:20},
+      {n:"Coke Zero", p:20},
+      {n:"Tonic Water", p:21},
+      {n:"Still Water", p:27},
+      {n:"Sparkling Water", p:32},
+      {n:"Small Beer", p:40},
+    ]},
+  ],
+  "Set Menu": [
+    { cat:"Set Menu Weekday", items:[
+      {n:"Rice Field Sunrise", d:"Hummus Bruschetta + Hot Coffee / Still Water", p:93},
+      {n:"Paddy Field Feast", d:"Chicken Schnitzel + Crispy Potatoes + Juice", p:125},
+      {n:"Paddy Breeze", d:"Club Sandwich + Ube Matcha Latte / Juice", p:112},
+    ]},
+    { cat:"Set Menu Weekend", items:[
+      {n:"The Morning Breeze", d:"Hummus Breakfast + Hot Coffee + Still Water", p:125},
+      {n:"Delight Dinner", d:"Barramundi Tomato Salsa + Small Beer", p:110},
+      {n:"Coffee Sunset", d:"Hot / Iced Coffee + Pastry", p:55},
+    ]},
+  ],
+};
+
+/* ============================================================ */
+const $ = s => document.querySelector(s);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let current = "Food";
+
+function render(){
+  $('#mainTabs').innerHTML = Object.keys(MENU).map(k =>
+    `<button class="${k===current?'on':''}" data-tab="${k}">${k}</button>`).join('');
+  const groups = MENU[current];
+  $('#chips').innerHTML = groups.map((g,i) =>
+    `<a href="#${slug(g.cat)}" class="${i===0?'on':''}">${g.cat}</a>`).join('');
+  $('#menu').innerHTML = groups.map(g => `
+    <section id="${slug(g.cat)}">
+      <h2>${g.cat}</h2>
+      ${g.note?`<div class="note">${g.note}</div>`:''}
+      ${g.hc?`<div class="colhead"><span>Hot</span><span>Iced</span></div>`:''}
+      ${g.items.map(it => `
+        <div class="item" data-q="${esc((it.n+' '+(it.d||'')+' '+g.cat).toLowerCase())}">
+          <div class="txt"><div class="name">${esc(it.n)}</div>${it.d?`<div class="desc">${esc(it.d)}</div>`:''}</div>
+          ${g.hc
+            ? `<div class="prices"><span class="${it.hot==null?'na':''}">${it.hot??'–'}</span><span class="${it.cold==null?'na':''}">${it.cold??'–'}</span></div>`
+            : `<div class="price">${it.p}</div>`}
+        </div>`).join('')}
+      ${g.addon?`<div class="addon">${g.addon}</div>`:''}
+    </section>`).join('');
+  filter();
+}
+
+function filter(){
+  const q = $('#search').value.trim().toLowerCase();
+  let any = false;
+  document.querySelectorAll('#menu section').forEach(sec => {
+    let shown = 0;
+    sec.querySelectorAll('.item').forEach(el => {
+      const ok = !q || el.dataset.q.includes(q);
+      el.classList.toggle('hidden', !ok); if(ok) shown++;
+    });
+    sec.classList.toggle('hidden', shown===0); if(shown) any = true;
+  });
+  $('#empty').style.display = any ? 'none' : 'block';
+}
+
+$('#mainTabs').addEventListener('click', e => {
+  const t = e.target.closest('button'); if(!t) return;
+  current = t.dataset.tab; $('#search').value=''; render(); window.scrollTo({top:$('.tabs').offsetTop,behavior:'smooth'});
+});
+$('#search').addEventListener('input', () => {
+  const q = $('#search').value.trim();
+  if(q){ // search across all tabs
+    for(const k of Object.keys(MENU)){
+      if(MENU[k].some(g=>g.items.some(it=>(it.n+' '+(it.d||'')).toLowerCase().includes(q.toLowerCase())))){
+        if(k!==current){ current=k; const v=$('#search').value; render(); $('#search').value=v; }
+        break;
+      }
+    }
+  }
+  filter();
+});
+
+// highlight chip for the section in view
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if(en.isIntersecting){
+    document.querySelectorAll('#chips a').forEach(a => {
+      const on = a.getAttribute('href') === '#'+en.target.id; a.classList.toggle('on', on);
+      if(on) a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+    });
+  }});
+},{rootMargin:'-120px 0px -70% 0px'});
+const observe = () => document.querySelectorAll('#menu section').forEach(s=>io.observe(s));
+const _render = render; render = function(){ _render(); observe(); };
+
+render();
+</script>
+</body>
+</html>
