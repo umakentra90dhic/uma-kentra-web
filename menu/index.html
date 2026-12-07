@@ -87,6 +87,60 @@
   .social a{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;color:var(--cream)}
   .social svg{width:17px;height:17px;fill:none;stroke:var(--gold-soft);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .hidden{display:none!important}
+
+  /* ---------- online order ---------- */
+  .order-strip{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:rgba(0,0,0,.14)}
+  .order-strip b{display:block;font-family:'Lora',serif;font-weight:500;font-size:15px;color:var(--gold-soft)}
+  .order-strip small{display:block;font-size:12px;color:var(--cream-dim);margin-top:2px}
+  .order-strip .apps{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .app-btn{flex:1;min-width:120px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;border-radius:999px;
+    font:500 13px 'Poppins';text-decoration:none;color:#fff}
+  .app-btn.gofood{background:#00AA13}.app-btn.grab{background:#00B14F}
+  .app-btn svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .item .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .add{min-width:34px;height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-soft);
+    font:500 16px 'Poppins';cursor:pointer;line-height:1}
+  .add.in{background:var(--gold);color:var(--charcoal);font-size:13px}
+  .prices button{width:52px;background:none;border:0;text-align:right;font-family:'Lora',serif;color:var(--gold-soft);font-size:16px;cursor:pointer;padding:6px 0}
+  .prices button span.plus{font:500 11px 'Poppins';border:1px solid var(--gold);border-radius:999px;padding:1px 5px;margin-right:4px;vertical-align:2px}
+  .prices button.in span.plus{background:var(--gold);color:var(--charcoal)}
+  .prices .na{width:52px;text-align:right;color:var(--cream-dim);opacity:.5;font-family:'Lora',serif;font-size:16px;padding:6px 0}
+  .tap-hint{font-size:11px;color:var(--cream-dim);text-align:right;margin-top:-2px}
+
+  .cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;width:calc(100% - 28px);max-width:612px;
+    display:flex;align-items:center;gap:12px;padding:13px 18px;border-radius:999px;border:0;background:var(--gold);color:var(--charcoal);
+    font:500 14px 'Poppins';box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer}
+  .cartbar .count{background:var(--charcoal);color:var(--cream);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:12px}
+  .cartbar .go{margin-left:auto;font-family:'Lora',serif;font-size:16px}
+  body.has-cart .wrap{padding-bottom:110px}
+
+  .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50}
+  .sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:51;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;
+    background:var(--board-2);border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--gold)}
+  .sheet h3{font-family:'Lora',serif;font-weight:500;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+  .sheet .x{background:none;border:0;color:var(--cream-dim);font-size:26px;cursor:pointer;line-height:1}
+  .line{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .line .ln{flex:1;min-width:0;font-size:14px}.line .ln small{display:block;color:var(--cream-dim);font-size:12px}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:28px;height:28px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--cream);font-size:15px;cursor:pointer}
+  .qty span{min-width:16px;text-align:center;font-size:14px}
+  .line .lp{width:56px;text-align:right;font-family:'Lora',serif;color:var(--gold-soft)}
+  .total{display:flex;justify-content:space-between;padding:12px 0 2px;font-family:'Lora',serif;font-size:18px}
+  .total-note{font-size:11.5px;color:var(--cream-dim)}
+  .f-label{display:block;font-size:12px;color:var(--gold-soft);letter-spacing:.5px;margin:16px 0 6px;text-transform:uppercase}
+  .types{display:grid;gap:8px}
+  .types label{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:14px}
+  .types label small{display:block;color:var(--cream-dim);font-size:12px}
+  .types input{accent-color:var(--gold);margin-top:4px}
+  .types label:has(input:checked){border-color:var(--gold);background:rgba(184,147,90,.1)}
+  .fld{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--cream);font:400 14px 'Poppins'}
+  .fld::placeholder{color:var(--cream-dim)}
+  textarea.fld{min-height:64px;resize:vertical}
+  .send{width:100%;margin-top:18px;padding:14px;border-radius:999px;border:0;background:#25D366;color:#fff;font:500 15px 'Poppins';cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:8px}
+  .send svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .err{color:#f0a58a;font-size:12.5px;margin-top:8px;display:none}
+  .clear{display:block;margin:12px auto 0;background:none;border:0;color:var(--cream-dim);font-size:12px;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -103,6 +157,11 @@
     <nav class="chips" id="chips"></nav>
   </div>
 
+  <div class="order-strip" id="order">
+    <b>Order online</b>
+    <small>Tap <b style="display:inline;font:inherit;color:var(--gold-soft)">+</b> on any item to build your order and send it to us on WhatsApp — for pickup, dine-in pre-order or villa delivery.</small>
+    <div class="apps" id="apps"></div>
+  </div>
   <input class="search" id="search" type="search" placeholder="Search menu… (e.g. latte, chicken)">
   <main id="menu"></main>
   <div class="empty" id="empty">No items found.</div>
@@ -119,7 +178,47 @@
   </footer>
 </div>
 
+<button class="cartbar hidden" id="cartbar" type="button"><span class="count" id="cartCount">0</span><span>View order</span><span class="go" id="cartTotal">0</span></button>
+<div class="sheet-bg hidden" id="sheetBg"></div>
+<div class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <h3><span id="sheetTitle">Your order</span><button class="x" id="sheetX" type="button" aria-label="Close">×</button></h3>
+  <div id="lines"></div>
+  <div class="total"><span>Subtotal</span><span id="subTotal">0</span></div>
+  <div class="total-note">In thousand Rupiah. Excludes 10% tax and 5% service charge. We'll confirm the final total on WhatsApp.</div>
+
+  <span class="f-label">How would you like it?</span>
+  <div class="types" id="types">
+    <label><input type="radio" name="otype" value="pickup" checked><span>Pickup<small>Order ahead, collect at Uma Kentra</small></span></label>
+    <label><input type="radio" name="otype" value="dinein"><span>Pre-order, dine in<small>Your food is ready when you arrive</small></span></label>
+    <label><input type="radio" name="otype" value="villa"><span>Villa delivery<small>Nearby villas around Nyanyi &amp; Beraban — we'll confirm availability</small></span></label>
+  </div>
+
+  <span class="f-label">Your name</span>
+  <input class="fld" id="fName" autocomplete="name" placeholder="Name">
+  <span class="f-label" id="timeLabel">Pickup time</span>
+  <input class="fld" id="fTime" type="time" min="07:00" max="20:30">
+  <div id="guestsBox" class="hidden">
+    <span class="f-label">Number of guests</span>
+    <input class="fld" id="fGuests" type="number" min="1" max="30" inputmode="numeric" placeholder="2">
+  </div>
+  <div id="villaBox" class="hidden">
+    <span class="f-label">Villa name &amp; address</span>
+    <input class="fld" id="fVilla" placeholder="e.g. Villa name, Jl. Pantai Nyanyi">
+  </div>
+  <span class="f-label">Notes (optional)</span>
+  <textarea class="fld" id="fNote" placeholder="Less sugar, no chilli, oat milk…"></textarea>
+  <div class="err" id="err"></div>
+  <button class="send" id="send" type="button"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.3 2.2 2.3 4.3 5.5 5"/></svg>Send order via WhatsApp</button>
+  <button class="clear" id="clear" type="button">Clear order</button>
+</div>
+
 <script>
+const ORDER_LINKS = {
+  gofood: "",   // TODO: link toko GoFood Uma Kentra
+  grab:   "",   // TODO: link toko GrabFood Uma Kentra
+};
+const WA_NUMBER = "628213135231";
+
 /* ============================================================
    DATA MENU — edit di sini kalau harga / menu berubah.
    price: angka (dalam ribuan).  hot/cold: null = tidak tersedia.
@@ -271,13 +370,13 @@ function render(){
     <section id="${slug(g.cat)}">
       <h2>${g.cat}</h2>
       ${g.note?`<div class="note">${g.note}</div>`:''}
-      ${g.hc?`<div class="colhead"><span>Hot</span><span>Iced</span></div>`:''}
+      ${g.hc?`<div class="colhead"><span>Hot</span><span>Iced</span></div><div class="tap-hint">Tap a price to add</div>`:''}
       ${g.items.map(it => `
         <div class="item" data-q="${esc((it.n+' '+(it.d||'')+' '+g.cat).toLowerCase())}">
           <div class="txt"><div class="name">${esc(it.n)}</div>${it.d?`<div class="desc">${esc(it.d)}</div>`:''}</div>
           ${g.hc
-            ? `<div class="prices"><span class="${it.hot==null?'na':''}">${it.hot??'–'}</span><span class="${it.cold==null?'na':''}">${it.cold??'–'}</span></div>`
-            : `<div class="price">${it.p}</div>`}
+            ? `<div class="prices">${pickBtn(it,'Hot',it.hot)}${pickBtn(it,'Iced',it.cold)}</div>`
+            : `<div class="right"><div class="price">${it.p}</div>${addBtn(it.n, it.p)}</div>`}
         </div>`).join('')}
       ${g.addon?`<div class="addon">${g.addon}</div>`:''}
     </section>`).join('');
@@ -328,6 +427,79 @@ const io = new IntersectionObserver(entries => {
 },{rootMargin:'-120px 0px -70% 0px'});
 const observe = () => document.querySelectorAll('#menu section').forEach(s=>io.observe(s));
 const _render = render; render = function(){ _render(); observe(); };
+
+
+/* ============== ONLINE ORDER (WhatsApp cart) ============== */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('uk_cart')||'[]') || []; } catch(_) { cart = []; }
+const save = () => { try { localStorage.setItem('uk_cart', JSON.stringify(cart)); } catch(_){} };
+const keyOf = (n,v) => v ? n+' ('+v+')' : n;
+const qtyOf = k => (cart.find(c=>c.k===k)||{}).q || 0;
+function addBtn(n,p){ const q = qtyOf(n);
+  return `<button type="button" class="add ${q?'in':''}" data-add="${esc(n)}" data-p="${p}" aria-label="Add ${esc(n)}">${q?q+'×':'+'}</button>`; }
+function pickBtn(it,v,p){ if(p==null) return `<span class="na">–</span>`; const k = keyOf(it.n,v), q = qtyOf(k);
+  return `<button type="button" class="${q?'in':''}" data-add="${esc(k)}" data-p="${p}" aria-label="Add ${esc(k)}"><span class="plus">${q?q+'×':'+'}</span>${p}</button>`; }
+function addItem(k,p){ const c = cart.find(c=>c.k===k); if(c) c.q++; else cart.push({k,p:+p,q:1}); save(); refresh(); }
+function setQty(k,d){ const c = cart.find(c=>c.k===k); if(!c) return; c.q+=d; if(c.q<=0) cart = cart.filter(x=>x!==c); save(); refresh(); }
+const sum = () => cart.reduce((a,c)=>a+c.p*c.q,0);
+const fmt = n => n.toLocaleString('id-ID') + 'K';
+
+function refresh(){
+  const n = cart.reduce((a,c)=>a+c.q,0);
+  $('#cartbar').classList.toggle('hidden', !n); document.body.classList.toggle('has-cart', !!n);
+  $('#cartCount').textContent = n; $('#cartTotal').textContent = fmt(sum());
+  document.querySelectorAll('[data-add]').forEach(b => { const q = qtyOf(b.dataset.add); b.classList.toggle('in', !!q);
+    const t = q ? q+'×' : '+'; if (b.classList.contains('add')) b.textContent = t; else b.querySelector('.plus').textContent = t; });
+  $('#lines').innerHTML = cart.length ? cart.map(c => `
+    <div class="line"><div class="ln">${esc(c.k)}<small>${c.p}K each</small></div>
+      <div class="qty"><button type="button" data-q="-1" data-k="${esc(c.k)}" aria-label="Less">−</button><span>${c.q}</span><button type="button" data-q="1" data-k="${esc(c.k)}" aria-label="More">+</button></div>
+      <div class="lp">${c.p*c.q}</div></div>`).join('') : '<p class="note" style="padding:14px 0">Your order is empty.</p>';
+  $('#subTotal').textContent = fmt(sum());
+  if (!n && !$('#sheet').classList.contains('hidden')) closeSheet();
+}
+function openSheet(){ $('#sheet').classList.remove('hidden'); $('#sheetBg').classList.remove('hidden'); document.body.style.overflow='hidden'; }
+function closeSheet(){ $('#sheet').classList.add('hidden'); $('#sheetBg').classList.add('hidden'); document.body.style.overflow=''; }
+
+$('#menu').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if(b) addItem(b.dataset.add, b.dataset.p); });
+$('#lines').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if(b) setQty(b.dataset.k, +b.dataset.q); });
+$('#cartbar').addEventListener('click', openSheet);
+$('#sheetX').addEventListener('click', closeSheet);
+$('#sheetBg').addEventListener('click', closeSheet);
+$('#clear').addEventListener('click', () => { cart = []; save(); refresh(); });
+
+const otype = () => document.querySelector('input[name=otype]:checked').value;
+function syncType(){ const t = otype();
+  $('#timeLabel').textContent = t==='pickup' ? 'Pickup time' : t==='dinein' ? 'Arrival time' : 'Delivery time';
+  $('#guestsBox').classList.toggle('hidden', t!=='dinein');
+  $('#villaBox').classList.toggle('hidden', t!=='villa'); }
+$('#types').addEventListener('change', syncType);
+
+$('#send').addEventListener('click', () => {
+  const t = otype(), name = $('#fName').value.trim(), time = $('#fTime').value, villa = $('#fVilla').value.trim();
+  const err = m => { $('#err').textContent = m; $('#err').style.display = 'block'; };
+  $('#err').style.display = 'none';
+  if (!cart.length) return err('Please add at least one item.');
+  if (!name) return err('Please fill in your name.');
+  if (!time) return err('Please choose a time.');
+  if (t==='villa' && !villa) return err('Please fill in your villa name & address.');
+  const label = {pickup:'Pickup', dinein:'Pre-order, dine in', villa:'Villa delivery'}[t];
+  const L = ['Hi Uma Kentra! I\'d like to order:', ''];
+  cart.forEach(c => L.push(`• ${c.q}x ${c.k} — ${c.p*c.q}K`));
+  L.push('', `Subtotal: ${fmt(sum())} (excl. tax & service)`, '', `Type: ${label}`, `Name: ${name}`,
+    `${t==='pickup'?'Pickup':t==='dinein'?'Arrival':'Delivery'} time: ${time}`);
+  if (t==='dinein' && $('#fGuests').value) L.push(`Guests: ${$('#fGuests').value}`);
+  if (t==='villa') L.push(`Villa: ${villa}`);
+  const note = $('#fNote').value.trim(); if (note) L.push(`Notes: ${note}`);
+  window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(L.join('\n')), '_blank');
+});
+
+// GoFood / GrabFood buttons (shown only when links are filled in)
+const ico = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+$('#apps').innerHTML = (ORDER_LINKS.gofood?`<a class="app-btn gofood" href="${ORDER_LINKS.gofood}" target="_blank" rel="noopener">GoFood ${ico}</a>`:'')
+                     + (ORDER_LINKS.grab?`<a class="app-btn grab" href="${ORDER_LINKS.grab}" target="_blank" rel="noopener">GrabFood ${ico}</a>`:'');
+if (!$('#apps').innerHTML) $('#apps').classList.add('hidden');
+
+const _render2 = render; render = function(){ _render2(); refresh(); };
 
 // open tab from link, e.g. /menu/#set-menu, /menu/#drinks
 function fromHash(){
