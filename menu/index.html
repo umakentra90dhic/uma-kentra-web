@@ -503,7 +503,11 @@ async function setVilla(lat,lng,acc){
   if (acc && acc > 150) { villaLoc.rough = true; d.classList.add('warn');
     d.innerHTML += `<br>⚠ Your device's location is not precise (± ${acc>=1000?(acc/1000).toFixed(1)+' km':Math.round(acc)+' m'}). For an exact distance, open this page on your phone or paste a Google Maps link of the villa.`; }
   villaLoc.far = km > MAX_KM;
-  if (villaLoc.far) { d.classList.add('warn'); d.innerHTML += `<br>⚠ Sorry, our maximum delivery distance is <b>600 m</b> from Uma Kentra. Please choose <b>Pickup</b>, or message us on WhatsApp to check.`; }
+  if (villaLoc.far) { d.classList.add('warn');
+    const apps = (ORDER_LINKS.gofood?`<a class="app-btn gofood" href="${ORDER_LINKS.gofood}" target="_blank" rel="noopener">Order on GoFood</a>`:'')
+               + (ORDER_LINKS.grab?`<a class="app-btn grab" href="${ORDER_LINKS.grab}" target="_blank" rel="noopener">Order on GrabFood</a>`:'');
+    d.innerHTML += `<br>⚠ Sorry, our maximum delivery distance is <b>600 m</b> from Uma Kentra. For delivery further away, please order through GoFood or GrabFood — or choose <b>Pickup</b>.`
+      + (apps ? `<div class="apps" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${apps}</div>` : ''); }
 }
 function parseMapLink(t){
   let m = t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) ||
