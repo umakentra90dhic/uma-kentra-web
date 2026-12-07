@@ -196,7 +196,7 @@
   <div class="types" id="types">
     <label><input type="radio" name="otype" value="pickup" checked><span>Pickup<small>Order ahead, collect at Uma Kentra</small></span></label>
     <label><input type="radio" name="otype" value="dinein"><span>Pre-order, dine in<small>Your food is ready when you arrive</small></span></label>
-    <label><input type="radio" name="otype" value="villa"><span>Villa delivery<small>Nearby villas around Nyanyi &amp; Beraban — we'll confirm availability</small></span></label>
+    <label><input type="radio" name="otype" value="villa"><span>Villa delivery<small>Villas within 600 m of Uma Kentra</small></span></label>
   </div>
 
   <span class="f-label">Your name</span>
@@ -484,6 +484,8 @@ $('#clear').addEventListener('click', () => { cart = []; save(); refresh(); });
 
 /* ---- villa distance ---- */
 const CAFE = {lat:-8.6137887, lng:115.1075575}; // Uma Kentra, Google Maps
+const MAX_KM = 0.6; // maximum villa delivery distance (600 m)
+const fmtDist = km => km < 1 ? (Math.round(km*100)*10) + ' m' : km.toFixed(1) + ' km';
 let villaLoc = null; // {lat,lng,km,road}
 function haversine(a,b){ const R=6371, r=x=>x*Math.PI/180, dLa=r(b.lat-a.lat), dLo=r(b.lng-a.lng);
   const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
@@ -497,10 +499,11 @@ async function setVilla(lat,lng,acc){
   } catch(_){}
   if (km==null) km = haversine(CAFE,{lat,lng})*1.3; // rough road estimate
   villaLoc = {lat,lng,km,road,acc};
-  d.innerHTML = `Distance from Uma Kentra: <b>± ${km.toFixed(1)} km</b>${road?' by road':' (estimate)'} · <a href="https://maps.google.com/?q=${lat},${lng}" target="_blank" rel="noopener" style="color:var(--gold-soft)">check on map</a>`;
+  d.innerHTML = `Distance from Uma Kentra: <b>± ${fmtDist(km)}</b>${road?' by road':' (estimate)'} · <a href="https://maps.google.com/?q=${lat},${lng}" target="_blank" rel="noopener" style="color:var(--gold-soft)">check on map</a>`;
   if (acc && acc > 150) { villaLoc.rough = true; d.classList.add('warn');
     d.innerHTML += `<br>⚠ Your device's location is not precise (± ${acc>=1000?(acc/1000).toFixed(1)+' km':Math.round(acc)+' m'}). For an exact distance, open this page on your phone or paste a Google Maps link of the villa.`; }
-  if (km > 10) { d.classList.add('warn'); d.innerHTML += '<br>This is quite far — we will confirm on WhatsApp whether we can deliver.'; }
+  villaLoc.far = km > MAX_KM;
+  if (villaLoc.far) { d.classList.add('warn'); d.innerHTML += `<br>⚠ Sorry, our maximum delivery distance is <b>600 m</b> from Uma Kentra. Please choose <b>Pickup</b>, or message us on WhatsApp to check.`; }
 }
 function parseMapLink(t){
   let m = t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) ||
@@ -562,7 +565,7 @@ $('#send').addEventListener('click', () => {
   if (t==='dinein' && $('#fGuests').value) L.push(`Guests: ${$('#fGuests').value}`);
   if (t==='villa') { L.push(`Villa: ${villa}`);
     const link = $('#fMapLink').value.trim();
-    if (villaLoc) L.push(`Location: https://maps.google.com/?q=${villaLoc.lat.toFixed(6)},${villaLoc.lng.toFixed(6)}`, `Distance: ± ${villaLoc.km.toFixed(1)} km${villaLoc.road?' by road':' (estimate)'}${villaLoc.rough?' — location not precise, please confirm':''}`);
+    if (villaLoc) L.push(`Location: https://maps.google.com/?q=${villaLoc.lat.toFixed(6)},${villaLoc.lng.toFixed(6)}`, `Distance: ± ${fmtDist(villaLoc.km)}${villaLoc.road?' by road':' (estimate)'}${villaLoc.rough?' — location not precise, please confirm':''}${villaLoc.far?' — OVER 600 m LIMIT':''}`);
     else if (link) L.push(`Location: ${link}`);
     else L.push('Location: not shared'); }
   const note = $('#fNote').value.trim(); if (note) L.push(`Notes: ${note}`);
