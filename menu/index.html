@@ -442,6 +442,10 @@ const _render = render; render = function(){ _render(); observe(); };
 /* ============== ONLINE ORDER (WhatsApp cart) ============== */
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('uk_cart')||'[]') || []; } catch(_) { cart = []; }
+try { const c = new URLSearchParams(location.search).get('cart');
+  if (c) { const arr = JSON.parse(decodeURIComponent(escape(atob(c))));
+    if (Array.isArray(arr)) cart = arr.filter(x => x && typeof x.k==='string' && +x.p>0 && +x.q>0).map(x => ({k:x.k, p:+x.p, q:Math.min(+x.q,50)}));
+    history.replaceState(null,'',location.pathname + '#order'); } } catch(_){}
 const save = () => { try { localStorage.setItem('uk_cart', JSON.stringify(cart)); } catch(_){} };
 const keyOf = (n,v) => v ? n+' ('+v+')' : n;
 const qtyOf = k => (cart.find(c=>c.k===k)||{}).q || 0;
@@ -508,7 +512,7 @@ const UA = navigator.userAgent || '';
 const IN_APP = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|Line\/|Twitter/i.test(UA);
 const IS_ANDROID = /Android/i.test(UA);
 function openExternalHTML(){
-  const url = location.host + location.pathname;
+  const url = location.host + location.pathname + (cart.length ? '?cart=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(cart))))) : '');
   if (IS_ANDROID) return `<a class="locbtn" style="margin-top:8px;text-decoration:none" href="intent://${url}#Intent;scheme=https;package=com.android.chrome;end">Open in Chrome</a>`;
   return `<br>Tap <b>⋯</b> at the top right, then <b>Open in browser</b> (Safari / Chrome).`;
 }
