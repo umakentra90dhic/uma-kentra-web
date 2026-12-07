@@ -483,7 +483,7 @@ const CAFE = {lat:-8.6137887, lng:115.1075575}; // Uma Kentra, Google Maps
 let villaLoc = null; // {lat,lng,km,road}
 function haversine(a,b){ const R=6371, r=x=>x*Math.PI/180, dLa=r(b.lat-a.lat), dLo=r(b.lng-a.lng);
   const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
-async function setVilla(lat,lng){
+async function setVilla(lat,lng,acc){
   const d=$('#dist'); d.classList.remove('warn'); d.innerHTML='Calculating distance…';
   let km=null, road=false;
   try {
@@ -492,8 +492,10 @@ async function setVilla(lat,lng){
     const j = await r.json(); if (j.routes && j.routes[0]) { km = j.routes[0].distance/1000; road = true; }
   } catch(_){}
   if (km==null) km = haversine(CAFE,{lat,lng})*1.3; // rough road estimate
-  villaLoc = {lat,lng,km,road};
+  villaLoc = {lat,lng,km,road,acc};
   d.innerHTML = `Distance from Uma Kentra: <b>± ${km.toFixed(1)} km</b>${road?' by road':' (estimate)'} · <a href="https://maps.google.com/?q=${lat},${lng}" target="_blank" rel="noopener" style="color:var(--gold-soft)">check on map</a>`;
+  if (acc && acc > 150) { villaLoc.rough = true; d.classList.add('warn');
+    d.innerHTML += `<br>⚠ Your device's location is not precise (± ${acc>=1000?(acc/1000).toFixed(1)+' km':Math.round(acc)+' m'}). For an exact distance, open this page on your phone or paste a Google Maps link of the villa.`; }
   if (km > 10) { d.classList.add('warn'); d.innerHTML += '<br>This is quite far — we will confirm on WhatsApp whether we can deliver.'; }
 }
 function parseMapLink(t){
@@ -505,7 +507,7 @@ $('#locBtn').addEventListener('click', () => {
   const d=$('#dist');
   if (!navigator.geolocation) { d.classList.add('warn'); d.textContent='Location is not available on this device — please paste a Google Maps link instead.'; return; }
   d.classList.remove('warn'); d.textContent='Getting your location…';
-  navigator.geolocation.getCurrentPosition(p => setVilla(p.coords.latitude, p.coords.longitude),
+  navigator.geolocation.getCurrentPosition(p => setVilla(p.coords.latitude, p.coords.longitude, p.coords.accuracy),
     () => { d.classList.add('warn'); d.textContent='Could not get your location. Please allow location access, or paste a Google Maps link of the villa.'; },
     {enableHighAccuracy:true, timeout:12000});
 });
@@ -540,7 +542,7 @@ $('#send').addEventListener('click', () => {
   if (t==='dinein' && $('#fGuests').value) L.push(`Guests: ${$('#fGuests').value}`);
   if (t==='villa') { L.push(`Villa: ${villa}`);
     const link = $('#fMapLink').value.trim();
-    if (villaLoc) L.push(`Location: https://maps.google.com/?q=${villaLoc.lat.toFixed(6)},${villaLoc.lng.toFixed(6)}`, `Distance: ± ${villaLoc.km.toFixed(1)} km${villaLoc.road?' by road':' (estimate)'}`);
+    if (villaLoc) L.push(`Location: https://maps.google.com/?q=${villaLoc.lat.toFixed(6)},${villaLoc.lng.toFixed(6)}`, `Distance: ± ${villaLoc.km.toFixed(1)} km${villaLoc.road?' by road':' (estimate)'}${villaLoc.rough?' — location not precise, please confirm':''}`);
     else if (link) L.push(`Location: ${link}`);
     else L.push('Location: not shared'); }
   const note = $('#fNote').value.trim(); if (note) L.push(`Notes: ${note}`);
