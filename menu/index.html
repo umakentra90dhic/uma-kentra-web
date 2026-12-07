@@ -503,12 +503,27 @@ function parseMapLink(t){
           t.match(/[?&](?:q|query|ll|destination)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i) || t.match(/^\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*$/);
   return m ? {lat:+m[1], lng:+m[2]} : null;
 }
+
+const UA = navigator.userAgent || '';
+const IN_APP = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|Line\/|Twitter/i.test(UA);
+const IS_ANDROID = /Android/i.test(UA);
+function openExternalHTML(){
+  const url = location.host + location.pathname;
+  if (IS_ANDROID) return `<a class="locbtn" style="margin-top:8px;text-decoration:none" href="intent://${url}#Intent;scheme=https;package=com.android.chrome;end">Open in Chrome</a>`;
+  return `<br>Tap <b>⋯</b> at the top right, then <b>Open in browser</b> (Safari / Chrome).`;
+}
+function locHelp(e){
+  if (IN_APP) return `Location doesn't work inside the Instagram / TikTok browser. Open this page in your phone's browser to share your location — or paste a Google Maps link of the villa below.${openExternalHTML()}`;
+  if (e && e.code === 1) return 'Location access was blocked. Please allow location for this site in your browser settings, or paste a Google Maps link of the villa.';
+  return 'Could not get your location. Please turn on GPS and try again, or paste a Google Maps link of the villa.';
+}
+
 $('#locBtn').addEventListener('click', () => {
   const d=$('#dist');
   if (!navigator.geolocation) { d.classList.add('warn'); d.textContent='Location is not available on this device — please paste a Google Maps link instead.'; return; }
   d.classList.remove('warn'); d.textContent='Getting your location…';
   navigator.geolocation.getCurrentPosition(p => setVilla(p.coords.latitude, p.coords.longitude, p.coords.accuracy),
-    () => { d.classList.add('warn'); d.textContent='Could not get your location. Please allow location access, or paste a Google Maps link of the villa.'; },
+    (e) => { d.classList.add('warn'); d.innerHTML = locHelp(e); },
     {enableHighAccuracy:true, timeout:12000});
 });
 $('#fMapLink').addEventListener('input', e => {
@@ -523,7 +538,8 @@ const otype = () => document.querySelector('input[name=otype]:checked').value;
 function syncType(){ const t = otype();
   $('#timeLabel').textContent = t==='pickup' ? 'Pickup time' : t==='dinein' ? 'Arrival time' : 'Delivery time';
   $('#guestsBox').classList.toggle('hidden', t!=='dinein');
-  $('#villaBox').classList.toggle('hidden', t!=='villa'); }
+  $('#villaBox').classList.toggle('hidden', t!=='villa');
+  if (t==='villa' && IN_APP && !villaLoc) { const d=$('#dist'); d.classList.add('warn'); d.innerHTML = locHelp(); } }
 $('#types').addEventListener('change', syncType);
 
 $('#send').addEventListener('click', () => {
